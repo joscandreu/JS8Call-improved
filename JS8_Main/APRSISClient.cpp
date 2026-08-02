@@ -167,8 +167,9 @@ QPair<float, float> APRSISClient::grid2deg(QString locator) {
     auto lats = findall(QRegularExpression("([A-X])([A-X])"), grid);
     auto lons = findall(QRegularExpression("(\\d)(\\d)"), grid);
 
-    int valx[22];
-    int valy[22];
+    int n = qMax(lats.size(), lons.size());
+    QVector<int> valx(n * 2, 0);
+    QVector<int> valy(n * 2, 0);
 
     int i = 0;
     int tot = 0;

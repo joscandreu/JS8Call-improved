@@ -2376,7 +2376,7 @@ void UI_Constructor::spotAprsGrid(int dial, int offset, int snr,
     if (m_config.spot_blacklist().contains(callsign) ||
         m_config.spot_blacklist().contains(Radio::base_callsign(callsign)))
         return;
-    if (grid.length() < 4)
+    if (grid.length() < 4 || grid.length() > 10)
         return;
 
     Frequency frequency = dial + offset;
